@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cardiology Clinic Appointment</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f6fb;
+    margin: 0;
+    direction: ltr; /* default left-to-right */
+}
+
+header {
+    background: #0b6aa2;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #0b6aa2;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #084f79;
+}
+
+.lang-switch {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.lang-switch button {
+    width: auto;
+    margin: 5px;
+    padding: 8px 15px;
+}
+</style>
+
+<script>
+function setLang(lang) {
+    document.querySelectorAll("[data-en]").forEach(el => {
+        el.innerHTML = el.getAttribute("data-" + lang);
+    });
+    // Change text direction for Arabic
+    if(lang === 'ar'){
+        document.body.style.direction = "rtl";
+    } else {
+        document.body.style.direction = "ltr";
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1 data-en="Cardiology Clinic" data-ar="عيادة أمراض القلب">Cardiology Clinic</h1>
+    <p data-en="Book your appointment online" data-ar="احجز موعدك بسهولة">Book your appointment online</p>
+</header>
+
+<div class="lang-switch">
+    <button onclick="setLang('en')">English</button>
+    <button onclick="setLang('ar')">العربية</button>
+</div>
+
+<div class="container">
+    <h2 data-en="Appointment Form" data-ar="نموذج حجز موعد">Appointment Form</h2>
+
+    <form action="https://formsubmit.co/joetawm99@gmail.com" method="POST" data-success="Booking successful! We will contact you soon.">
+        <input type="text" name="Full Name" placeholder="Full Name / الاسم الكامل" data-en="Full Name" data-ar="الاسم الكامل" required>
+        <input type="tel" name="Phone" placeholder="Phone Number / رقم الهاتف" data-en="Phone Number" data-ar="رقم الهاتف" required>
+        <input type="number" name="Age" placeholder="Age / العمر" data-en="Age" data-ar="العمر" required>
+        <textarea name="Reason" placeholder="Reason for visit / سبب الزيارة" data-en="Reason for visit" data-ar="سبب الزيارة"></textarea>
+
+        <label data-en="Select Date" data-ar="اختر التاريخ">Select Date</label>
+        <input type="date" name="Date" required>
+
+        <label data-en="Select Time" data-ar="اختر الوقت">Select Time</label>
+        <select name="Time" required>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+            <option>8:00 PM</option>
+            <option>9:00 PM</option>
+            <option>10:00 PM</option>
+            <option>11:00 PM</option>
+            <option>12:00 AM</option>
+        </select>
+
+        <button type="submit" data-en="Book Appointment" data-ar="احجز الموعد">Book Appointment</button>
+    </form>
+</div>
+
+<script>
+    // Optional: show a simple alert on success using formsubmit
+    document.querySelector("form").addEventListener("submit", function(e){
+        e.preventDefault(); // prevent default redirect
+        const form = this;
+        const action = form.action;
+        const formData = new FormData(form);
+        fetch(action, { method: "POST", body: formData })
+            .then(() => alert("Booking successful! We will contact you soon."))
+            .catch(() => alert("Error sending your booking, please try again."));
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
